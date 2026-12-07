@@ -64,16 +64,13 @@ A hairline inside the tile edge, drawn last, on top of everything:
 - Masks (Keys' keyhole, `maskUnits="userSpaceOnUse"`) and clip paths are fine for the build's renderer (resvg) but not for cairosvg. See SKILL.md, "Check".
 - Define every gradient and filter id once; ids must be unique per file.
 
-## Small sizes: the same icon, never a new drawing
+## Small sizes: the full icon scaled, never a new drawing
 
-Rule (Jatin, 2026-12-07): every size is the same icon. Small versions that were redrawn (new tilt, new proportions, a dropped detail, new shapes) read as a different app wherever macOS or another app shows the small image larger (lists, menus, previews). Drop 1.0.10 shipped like that and had to be redone.
+Rule (Jatin, 2026-12-07): every size is the full icon scaled down, 16 px included. Separate small drawings (a new tilt, new proportions, a dropped detail) read as a different app wherever macOS or another app shows the small image larger. Drop 1.0.10 shipped like that and had to be redone.
 
-- **32 px and up** (including `icon_16x16@2x` and `icon_32x32`, every PNG, Android and Play size): the full icon scaled down. No separate drawing.
-- **16 px only** (`icon_16x16`, favicon 16): a **pixel-snapped copy** of the same geometry:
-  - same angles, proportions, colours and placement as the full icon;
-  - snap edges to whole pixels; thicken any part thinner than 1 px to 1 px;
-  - drop only sub-pixel finish: sheen, specular strokes, glows, soft shadows. Keep a two-stop ground and the 1-unit rim (inset 0.5, opacity 0.14–0.16) if they still show;
-  - never: a new shape, a changed tilt, an enlarged or moved part, a removed feature that defines the icon (Drop's dot, Keys' lobes).
-  - Tile: 14 × 14 at (1, 1), `rx 3.136`.
-- **If the idea doesn't survive 16 px** without changing the geometry, fix the full icon's design (step 1), not the 16 px copy.
-- **Check, every icon:** upscale the 16 px copy to 128 and put it beside the full icon at 128, and beside the full icon scaled down to 16. They must read as the same icon at a glance. Show that pair on the board.
+- **Every slot and file** (all 10 iconset slots, `.ico` frames, favicons, PNGs, Android, Play): render the full icon at that size. Favicons render the flat web icon the same way.
+- **No separate small art** in the build. One drawing per icon (plus its flat and one-colour versions, which share the geometry).
+- **Why it's fine:** at 16 px the icons stay recognisable, only slightly soft. Retina Macs draw 16 pt from the 32 px image, so the true 16 px image shows only on 1x screens and 1x browser tabs.
+- **Exception, only if needed:** if one file reads too soft at 16 px on a 1x screen (usually a favicon), snap that file's edges to whole pixels with the same geometry. Never change shapes, angles or proportions. Ask first.
+- **If the idea doesn't survive 16 px**, fix the full icon's design (step 1), not a small copy.
+- **Check, every icon:** the full icon at 128 beside its own 32 and 16 renders, at actual size and at 8x nearest-neighbour, on light and dark. Show it on the board.

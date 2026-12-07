@@ -79,10 +79,10 @@ Render the three with `concept_sheet.py … --greyscale --recommend N -o concept
 ### 7. Gate
 The flat mark passes step 1's tests at 16 px and in one colour. Keep these two files for good; every platform needs them:
 - **one-colour mark** (themed Android icon, iOS tinted and clear, web monochrome, print);
-- **flat 16 px copy**: the same geometry pixel-snapped, never a new drawing (favicon 16, the iconset's 16 slot). 32 px and up are the full icon scaled down. Rules: `references/depth-recipe.md`, Small sizes.
+- **no small drawings**: every size, 16 px included, is the full icon scaled down. Rules: `references/depth-recipe.md`, Small sizes.
 
 ### 8. Finish with depth
-Follow the studio recipe in `references/depth-recipe.md`: Apple's 1024 grid (824 tile, `rx 22.4` in a 100-unit box), one top-left light, a three-stop ground gradient with sheen, a hairline rim, a soft tile shadow, a centred glyph with its own face gradient, highlight and contact shadow, and a pixel-snapped 16 px copy of the same geometry (no separate small drawing). Add finish in this order and stop when it reads: ground → glyph faces → shadows → highlights → rim.
+Follow the studio recipe in `references/depth-recipe.md`: Apple's 1024 grid (824 tile, `rx 22.4` in a 100-unit box), one top-left light, a three-stop ground gradient with sheen, a hairline rim, a soft tile shadow, a centred glyph with its own face gradient, highlight and contact shadow. Small sizes are the same icon scaled down (no separate small drawing). Add finish in this order and stop when it reads: ground → glyph faces → shadows → highlights → rim.
 
 Keep the art **separable into flat layers** (background, then up to four groups back to front). Layered platforms take those layers and add their own depth.
 
@@ -95,7 +95,7 @@ Read the platform's section in `references/platforms.md` before making its files
 
 ### 10. Check
 Every finished icon, before it goes on a board as final:
-- **Sizes:** 1024, 128, 32 and 16. The 32 is the full icon scaled; the 16 is its pixel-snapped copy. Put the 16 upscaled to 128 beside the full icon at 128: they must read as the same icon.
+- **Sizes:** 1024, 128, 32 and 16, all the full icon scaled down. Check the 16 and 32 at actual size and at 8x nearest-neighbour beside the 128.
 - **Grounds:** on light (`--bg "#ffffff"`) and dark (`--bg "#17161C"`).
 - **Mono and tinted:** the one-colour mark at the same sizes, and in Icon Composer's dark and mono previews for `.icon` files.
 - **Renderer:** use cairosvg for flat marks and small cuts. For baked depth, use `render_resvg.mjs`, or the PNGs `npm run build` writes; they match `studio/<app>/icon.webp`. cairosvg gets the finish wrong:
