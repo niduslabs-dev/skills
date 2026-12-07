@@ -64,15 +64,16 @@ A hairline inside the tile edge, drawn last, on top of everything:
 - Masks (Keys' keyhole, `maskUnits="userSpaceOnUse"`) and clip paths are fine for the build's renderer (resvg) but not for cairosvg. See SKILL.md, "Check".
 - Define every gradient and filter id once; ids must be unique per file.
 
-## Small cuts (32 px and below)
+## Small sizes: the same icon, never a new drawing
 
-Each icon has its own drawing for small sizes. The iconset uses it for every slot of 32 px or less (`icon_16x16`, `icon_16x16@2x`, `icon_32x32`).
+Rule (Jatin, 2026-12-07): every size is the same icon. Small versions that were redrawn (new tilt, new proportions, a dropped detail, new shapes) read as a different app wherever macOS or another app shows the small image larger (lists, menus, previews). Drop 1.0.10 shipped like that and had to be redone.
 
-- **Draw on the pixel grid** at the real size:
-  - 16 px canvas: tile 14 × 14 at (1, 1), `rx 3.136`;
-  - 32 px canvas: tile 26 × 26 at (3, 3), `rx 5.824`;
-  - (Drop's `icon-small.svg` keeps the 1024 canvas but follows the same rules.)
-- **Keep:** the tile shadow, tiny (offset 0.25 / 0.5, blur 0.25 / 0.5, opacity 0.3); a two-stop ground gradient; a 1-unit rim at inset 0.5 (opacity 0.14–0.16).
-- **Drop:** sheen, specular strokes, glows, inner shadows, object shadows and fine detail (Drop loses its streaks and outlined mark; Pane's 16 loses the seed; Keys' keyhole becomes a pixel-snapped path).
-- **Enlarge** the core shapes (Drop's tile 33 → 44 units, slot 9 → 11) and use flat fills.
-- Integer or half-pixel coordinates throughout.
+- **32 px and up** (including `icon_16x16@2x` and `icon_32x32`, every PNG, Android and Play size): the full icon scaled down. No separate drawing.
+- **16 px only** (`icon_16x16`, favicon 16): a **pixel-snapped copy** of the same geometry:
+  - same angles, proportions, colours and placement as the full icon;
+  - snap edges to whole pixels; thicken any part thinner than 1 px to 1 px;
+  - drop only sub-pixel finish: sheen, specular strokes, glows, soft shadows. Keep a two-stop ground and the 1-unit rim (inset 0.5, opacity 0.14–0.16) if they still show;
+  - never: a new shape, a changed tilt, an enlarged or moved part, a removed feature that defines the icon (Drop's dot, Keys' lobes).
+  - Tile: 14 × 14 at (1, 1), `rx 3.136`.
+- **If the idea doesn't survive 16 px** without changing the geometry, fix the full icon's design (step 1), not the 16 px copy.
+- **Check, every icon:** upscale the 16 px copy to 128 and put it beside the full icon at 128, and beside the full icon scaled down to 16. They must read as the same icon at a glance. Show that pair on the board.
