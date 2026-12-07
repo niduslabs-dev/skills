@@ -93,6 +93,9 @@ Read the platform's section in `references/platforms.md` before making its files
 - **Android:** adaptive foreground and background (108 dp, 66 dp safe zone), monochrome layer, Play 512.
 - **Web:** flat `favicon.svg`, `favicon.ico`, 180 `apple-touch-icon`, 192/512 and a maskable 512.
 
+### 9b. Every file, every place
+Generate every size and format each platform needs from the build (never resize or redraw by hand), and update every place the icon is used in the same piece of work: app repos, websites, org profile, studio tiles, dashboards, store art. In the Nidus Labs studio the list of places lives in `assets` (README "App icons"); add any new place to it.
+
 ### 10. Check
 Every finished icon, before it goes on a board as final:
 - **Sizes:** 1024, 128, 32 and 16, all the full icon scaled down. Check the 16 and 32 at actual size and at 8x nearest-neighbour beside the 128.
