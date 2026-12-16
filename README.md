@@ -8,6 +8,10 @@ Agent skills from Nidus Labs.
 - Finishes the mark with depth and exports it per platform: macOS, iOS, Android, Play Store, favicons.
 - Ships a library of 1,400+ real logos and scripts to audit, render and compare marks.
 
+## device
+
+- Teaches an agent to drive the iOS Simulator and Android emulator with [Device](https://github.com/niduslabs-dev/device).
+
 ## Install
 
 ```sh
