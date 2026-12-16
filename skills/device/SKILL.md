@@ -19,7 +19,7 @@ device k7 swipe left e4                 # or right; without a ref, across the sc
 device k7 back
 device k7 relaunch                      # stop and start the opened app; or name an app id
 device k7 wait "Loaded" --timeout 20
-device k7 see                           # read the screen again
+device k7 see                           # print the whole screen again
 device k7 shot /abs/path.png
 device k7 record start                  # prints where the video will be
 device k7 record stop /abs/path.mp4
@@ -32,7 +32,9 @@ device k7 done                          # always, when finished
 
 - Boot the simulator or emulator first. `use` doesn't boot one.
 - Pass the id on every command. It survives separate shells.
-- Every action prints the new screen. Take refs from the last printed screen only.
+- `open`, `relaunch`, `see` and a move to another screen print the whole screen. An action that stays on the screen prints only what changed: `+` new, `-` gone, `~` changed (`~ e12  switch  "Sound"  on → off`), then `N unchanged`. `no change` means nothing readable changed.
+- A ref not mentioned in a diff is still valid. A ref printed with `-`, or missing from a whole screen, is gone. Don't guess a new number; run `see` if you've lost track.
+- After a toggle, read the `on`/`off` in the output before deciding to tap again.
 - Use `--expect` whenever you know what should appear. The label must not already be on screen.
 - Busy (exit 3) means another agent has the device. Wait or do other work. Don't go around it with `adb` or `simctl`.
 - `outcome_unknown` means the action may have happened. Run `see` before doing anything else; never repeat it blind.
