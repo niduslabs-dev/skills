@@ -1,6 +1,6 @@
 ---
 name: device
-description: Drive an app on the iOS Simulator or an Android emulator with the `device` CLI. Use when launching or relaunching an app, inspecting its live UI, tapping, long-pressing, typing, scrolling, swiping, answering a permission dialog, following a deep link, taking a screenshot or video, reading an app's logs or performance, or verifying a mobile code change on a simulator or emulator.
+description: Drive an app on the iOS Simulator or an Android emulator with the `device` CLI. Use when launching or relaunching an app, inspecting its live UI, tapping, long-pressing, typing, scrolling, swiping, answering a permission dialog, following a deep link, taking a screenshot or video, reading an app's logs, performance or React component state, or verifying a mobile code change on a simulator or emulator.
 ---
 
 # device
@@ -25,6 +25,8 @@ device k7 record start                  # prints where the video will be
 device k7 record stop /abs/path.mp4
 device k7 logs --last 30s               # the opened app's logs, newest 200 lines
 device k7 perf                          # CPU, memory; janky frames on Android
+device k7 react                         # a dev build's React tree, via Metro (--port if not 8081)
+device k7 react ProfileScreen           # props and state of components with that name
 device k7 done                          # always, when finished
 ```
 
@@ -35,9 +37,10 @@ device k7 done                          # always, when finished
 - Busy (exit 3) means another agent has the device. Wait or do other work. Don't go around it with `adb` or `simctl`.
 - `outcome_unknown` means the action may have happened. Run `see` before doing anything else; never repeat it blind.
 - A permission prompt or other system dialog starts with a `system-dialog` line. Tap one of its buttons. It can appear a second or two late, so use `--expect`, `wait` or `see`. Android's prompts ignore taps in their first moment: if it is still there, tap again. If you granted or denied something only to test, restore it.
-- `logs` and `perf` read the app this session opened, so `open` or `relaunch` it first.
+- `react` needs a React Native dev build loaded from Metro, and only reads. Filter by component name whenever you know it: the whole tree is long. Secret-looking values print as `[redacted]`.
+- `logs`, `perf` and `react` read the app this session opened, so `open` or `relaunch` it first.
 - A covered ref is refused with what's on top. Scroll or dismiss that first.
 - Run `done` as soon as you stop driving. An idle session is released after 10 minutes.
 - If `device` isn't on PATH, ask the user to install it from the repo's README. If a command is missing, `device update` is the user's call, not yours.
 
-Not in `device`: React DevTools, installing app binaries, physical devices.
+Not in `device`: the React profiler or editing React state, installing app binaries, physical devices.
