@@ -17,6 +17,8 @@ device k7 hold e3                       # long press
 device k7 scroll down                   # or up
 device k7 swipe left e4                 # or right; without a ref, across the screen
 device k7 back
+device k7 hide-keyboard                 # no Return, no back; says so if none is up
+device k7 install /abs/path/My.app      # or an .apk; replaces the app and keeps its data
 device k7 relaunch                      # stop and start the opened app; or name an app id
 device k7 wait "Loaded" --timeout 20
 device k7 see                           # print the whole screen again
@@ -38,11 +40,12 @@ device k7 done                          # always, when finished
 - Use `--expect` whenever you know what should appear. The label must not already be on screen.
 - Busy (exit 3) means another agent has the device. Wait or do other work. Don't go around it with `adb` or `simctl`.
 - `outcome_unknown` means the action may have happened. Run `see` before doing anything else; never repeat it blind.
-- A permission prompt or other system dialog starts with a `system-dialog` line. Tap one of its buttons. It can appear a second or two late, so use `--expect`, `wait` or `see`. Android's prompts ignore taps in their first moment: if it is still there, tap again. If you granted or denied something only to test, restore it.
+- A permission prompt or other system dialog starts with a `system-dialog` line. Tap one of its buttons. It can appear a second or two late, so use `--expect`, `wait` or `see`. A tap on a dialog that has become another dialog sends nothing and prints the new one. If you granted or denied something only to test, restore it.
+- `install` needs a simulator build (`.app`) or an `.apk`. If it refuses a signature mismatch, don't uninstall the app to get past it: that deletes its data. Tell the user.
 - `react` needs a React Native dev build loaded from Metro, and only reads. Filter by component name whenever you know it: the whole tree is long. Secret-looking values print as `[redacted]`.
 - `logs`, `perf` and `react` read the app this session opened, so `open` or `relaunch` it first.
 - A covered ref is refused with what's on top. Scroll or dismiss that first.
 - Run `done` as soon as you stop driving. An idle session is released after 10 minutes.
 - If `device` isn't on PATH, ask the user to install it from the repo's README. If a command is missing, `device update` is the user's call, not yours.
 
-Not in `device`: the React profiler or editing React state, installing app binaries, physical devices.
+Not in `device`: the React profiler or editing React state, building apps, physical devices.
