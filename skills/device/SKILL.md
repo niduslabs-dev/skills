@@ -34,6 +34,7 @@ device k7 done                          # always, when finished
 
 - Boot the simulator or emulator first. `use` doesn't boot one.
 - Pass the id on every command. It survives separate shells.
+- `open` and `relaunch` print the app's own screen, after its splash or loading screen. If the print says the app may still be loading, `wait` for one of its labels before using refs. A tab prints as `tab`, and the open one ends in `selected`.
 - `open`, `relaunch`, `see` and a move to another screen print the whole screen. An action that stays on the screen prints only what changed: `+` new, `-` gone, `~` changed (`~ e12  switch  "Sound"  on → off`), then `N unchanged`. `no change` means nothing readable changed.
 - A ref not mentioned in a diff is still valid. A ref printed with `-`, or missing from a whole screen, is gone. Don't guess a new number; run `see` if you've lost track.
 - After a toggle, read the `on`/`off` in the output before deciding to tap again.
