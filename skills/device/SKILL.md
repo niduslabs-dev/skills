@@ -5,7 +5,7 @@ description: Drive an app on the iOS Simulator or an Android emulator with the `
 
 # device
 
-`device` is Nidus Labs' CLI (https://github.com/niduslabs-dev/device). One agent holds a device at a time.
+`device` is Nidus Labs' CLI (https://niduslabs.dev/device). One agent holds a device at a time.
 
 ```sh
 device                                  # who has what

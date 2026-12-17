@@ -10,7 +10,7 @@ Agent skills from Nidus Labs.
 
 ## device
 
-- Teaches an agent to drive the iOS Simulator and Android emulator with [Device](https://github.com/niduslabs-dev/device).
+- Teaches an agent to drive the iOS Simulator and Android emulator with [Device](https://niduslabs.dev/device).
 
 ## Install
 
