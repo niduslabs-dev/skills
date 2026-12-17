@@ -1,6 +1,6 @@
 ---
 name: device
-description: Drive an app on the iOS Simulator or an Android emulator with the `device` CLI. Use when launching or relaunching an app, inspecting its live UI, tapping, long-pressing, typing, scrolling, swiping, answering a permission dialog, following a deep link, taking a screenshot or video, reading an app's logs, performance or React component state, or verifying a mobile code change on a simulator or emulator.
+description: Drive an app on the iOS Simulator, an Android emulator or an Android phone with the `device` CLI. Use when launching or relaunching an app, inspecting its live UI, tapping, long-pressing, typing, scrolling, swiping, answering a permission dialog, following a deep link, taking a screenshot or video, reading an app's logs, performance or React component state, or verifying a mobile code change on a simulator or emulator.
 ---
 
 # device
@@ -17,6 +17,7 @@ device k7 hold e3                       # long press
 device k7 scroll down                   # or up
 device k7 swipe left e4                 # or right; without a ref, across the screen
 device k7 back
+device k7 home                          # press Home; on iOS, open an app to tap again
 device k7 hide-keyboard                 # no Return, no back; says so if none is up
 device k7 install /abs/path/My.app      # or an .apk; replaces the app and keeps its data
 device k7 relaunch                      # stop and start the opened app; or name an app id
@@ -32,7 +33,7 @@ device k7 react ProfileScreen           # props and state of components with tha
 device k7 done                          # always, when finished
 ```
 
-- Boot the simulator or emulator first. `use` doesn't boot one.
+- Boot the simulator or emulator first. `use` doesn't boot one. A connected Android phone works too (experimental, from 0.7.0): `use android` lists it beside an emulator, so pick one with `use android:<serial>`. A locked phone or one with its screen off refuses everything; ask the user to unlock it.
 - Pass the id on every command. It survives separate shells.
 - `open` and `relaunch` print the app's own screen, after its splash or loading screen. If the print says the app may still be loading, `wait` for one of its labels before using refs. The chosen one of several (a tab, a checkmarked row, a chip) ends in `selected`, from 0.6.0. Choosing another prints both lines, so `no change` means the choice did not move.
 - `open`, `relaunch`, `see` and a move to another screen print the whole screen. An action that stays on the screen prints only what changed: `+` new, `-` gone, `~` changed (`~ e12  switch  "Sound"  on → off`), then `N unchanged`. `no change` means nothing readable changed.
@@ -46,7 +47,8 @@ device k7 done                          # always, when finished
 - `react` needs a React Native dev build loaded from Metro, and only reads. Filter by component name whenever you know it: the whole tree is long. Secret-looking values print as `[redacted]`.
 - `logs`, `perf` and `react` read the app this session opened, so `open` or `relaunch` it first.
 - A covered ref is refused with what's on top. Scroll or dismiss that first.
+- On Android, a sideways `swipe` on a list that doesn't scroll sideways taps the row under it. When a swipe or scroll says it opened a new screen, go `back`. Prefer `scroll` and `tap`.
 - Run `done` as soon as you stop driving. An idle session is released after 10 minutes.
 - If `device` isn't on PATH, ask the user to install it from the repo's README. If a command is missing, `device update` is the user's call, not yours.
 
-Not in `device`: the React profiler or editing React state, building apps, physical devices.
+Not in `device`: the React profiler or editing React state, building apps, iPhones.
