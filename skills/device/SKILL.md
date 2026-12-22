@@ -48,7 +48,7 @@ device k7 done                          # always, when finished
 - After a toggle, read the `on`/`off` in the output before deciding to tap again.
 - Use `--expect` whenever you know what should appear. The label must not already be on screen.
 - Busy (exit 3) means another agent has the device. From 0.13.0, queue for it with `device use ios --as "name" --wait 30m` (up to 1h) instead of polling or asking around. Run it in the background: it prints the id when it's your turn. If it times out (exit 3), nothing is reserved. Don't go around it with `adb` or `simctl`.
-- `outcome_unknown` means the action may have happened. Run `see` before doing anything else; never repeat it blind.
+- `outcome_unknown` means the action may have happened. Run `see` before doing anything else; never repeat it blind. If it says the runner on the simulator stopped, run `done`, reserve again, then check the screen.
 - A permission prompt or other system dialog starts with a `system-dialog` line. Tap one of its buttons. It can appear a second or two late, so use `--expect`, `wait` or `see`. A tap on a dialog that has become another dialog sends nothing and prints the new one. If you granted or denied something only to test, restore it.
 - `install` needs a simulator build (`.app`) or an `.apk`. If it refuses a signature mismatch, don't uninstall the app to get past it: that deletes its data. Tell the user.
 - `react` needs a React Native dev build loaded from Metro, and only reads. Filter by component name whenever you know it: the whole tree is long. Secret-looking values print as `[redacted]`.
