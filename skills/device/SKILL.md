@@ -18,11 +18,15 @@ device k7 type e5 "text"                # replaces the field's text
 device k7 hold e3                       # long press
 device k7 scroll down                   # or up
 device k7 swipe left e4                 # or right; without a ref, across the screen
+device k7 swipe down                    # or up: the finger's way; down pulls to refresh, or closes a sheet from its ref
+device k7 set appearance dark           # or light; the whole device, put back by done
+device k7 set text-size accessibility   # or small, normal, large; put back by done
 device k7 back
 device k7 home                          # press Home; on iOS, open an app to tap again
 device k7 hide-keyboard                 # no Return, no back; says so if none is up
 device k7 install /abs/path/My.app      # or an .apk; replaces the app and keeps its data
 device k7 relaunch                      # stop and start the opened app; or name an app id
+device k7 stop                          # close the opened app and keep its data; or name an app id
 device k7 wait "Loaded" --timeout 20
 device k7 see                           # print the whole screen again
 device k7 shot /abs/path.png
@@ -50,6 +54,7 @@ device k7 done                          # always, when finished
 - `logs`, `perf` and `react` read the app this session opened, so `open` or `relaunch` it first.
 - To judge one freeze or stutter after a tap on Android, use `tap --frames` (from 0.9.1), not `perf`, which averages it away. Read the longest frame, when it came, and the "not counted" lines: a new screen's slow first frame is listed there. `--trace` (from 0.9.1) saves the detail. Both need the app opened in this session, and check `--expect` 1.8 s after the tap. Emulator times say little about a real phone.
 - Some phones block Android's screen recorder. `record` then uses scrcpy, from 0.8.0. If it says scrcpy is missing, ask the user to install it.
+- `stop`, `swipe up|down` and `set` are from 0.10.0. After `set appearance`, take a `shot`: colours don't show in the text. Don't change these settings with `simctl` or `adb`, because `done` can't put those back.
 - A covered ref is refused with what's on top. Scroll or dismiss that first.
 - On Android, a sideways `swipe` on a list that doesn't scroll sideways taps the row under it. When a swipe or scroll says it opened a new screen, go `back`. Prefer `scroll` and `tap`.
 - Run `done` as soon as you stop driving. An idle session is released after 10 minutes.
