@@ -55,6 +55,7 @@ device k7 done                          # always, when finished
 - To judge one freeze or stutter after a tap on Android, use `tap --frames` (from 0.9.1), not `perf`, which averages it away. Read the longest frame, when it came, and the "not counted" lines: a new screen's slow first frame is listed there. `--trace` (from 0.9.1) saves the detail. Both need the app opened in this session, and check `--expect` 1.8 s after the tap. Emulator times say little about a real phone.
 - Some phones block Android's screen recorder. `record` then uses scrcpy, from 0.8.0. If it says scrcpy is missing, ask the user to install it.
 - `stop`, `swipe up|down` and `set` are from 0.10.0. After `set appearance`, take a `shot`: colours don't show in the text. Don't change these settings with `simctl` or `adb`, because `done` can't put those back.
+- Before 0.10.1, `scroll` with Android's keyboard up can type into the field: run `hide-keyboard` first. From 0.10.1 `scroll` and `swipe` stay above the keyboard, or say it is in the way.
 - A covered ref is refused with what's on top. Scroll or dismiss that first.
 - On Android, a sideways `swipe` on a list that doesn't scroll sideways taps the row under it. When a swipe or scroll says it opened a new screen, go `back`. Prefer `scroll` and `tap`.
 - Run `done` as soon as you stop driving. An idle session is released after 10 minutes.
