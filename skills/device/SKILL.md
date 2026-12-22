@@ -47,7 +47,7 @@ device k7 done                          # always, when finished
 - A ref not mentioned in a diff is still valid. A ref printed with `-`, or missing from a whole screen, is gone. Don't guess a new number; run `see` if you've lost track.
 - After a toggle, read the `on`/`off` in the output before deciding to tap again.
 - Use `--expect` whenever you know what should appear. The label must not already be on screen.
-- Busy (exit 3) means another agent has the device. Wait or do other work. Don't go around it with `adb` or `simctl`.
+- Busy (exit 3) means another agent has the device. From 0.13.0, queue for it with `device use ios --as "name" --wait 30m` (up to 1h) instead of polling or asking around. Run it in the background: it prints the id when it's your turn. If it times out (exit 3), nothing is reserved. Don't go around it with `adb` or `simctl`.
 - `outcome_unknown` means the action may have happened. Run `see` before doing anything else; never repeat it blind.
 - A permission prompt or other system dialog starts with a `system-dialog` line. Tap one of its buttons. It can appear a second or two late, so use `--expect`, `wait` or `see`. A tap on a dialog that has become another dialog sends nothing and prints the new one. If you granted or denied something only to test, restore it.
 - `install` needs a simulator build (`.app`) or an `.apk`. If it refuses a signature mismatch, don't uninstall the app to get past it: that deletes its data. Tell the user.
@@ -57,6 +57,7 @@ device k7 done                          # always, when finished
 - Some phones block Android's screen recorder. `record` then uses scrcpy, from 0.8.0. If it says scrcpy is missing, ask the user to install it.
 - `stop`, `swipe up|down` and `set` are from 0.10.0. After `set appearance`, take a `shot`: colours don't show in the text. Don't change these settings with `simctl` or `adb`, because `done` can't put those back.
 - Before 0.10.1, `scroll` with Android's keyboard up can type into the field: run `hide-keyboard` first. From 0.10.1 `scroll` and `swipe` stay above the keyboard, or say it is in the way.
+- When a run went wrong, or you take over from another agent, run `device trail`, then `device trail <n>` (from 0.14.0). Look for `FAILED`, `no change` and `MISSING`, then open that step with `device trail <n> <step>`. "Sent to the device: no" means nothing was touched. Don't turn the trail on for a phone unless the person asks.
 - A covered ref is refused with what's on top. Scroll or dismiss that first.
 - On Android, a sideways `swipe` on a list that doesn't scroll sideways taps the row under it. When a swipe or scroll says it opened a new screen, go `back`. Prefer `scroll` and `tap`.
 - Run `done` as soon as you stop driving. An idle session is released after 10 minutes. If you drive the device with another touch tool and make no `device` calls, reserve it with `--keep 30m` (up to 1h, from 0.11.0), and still run `done`.
