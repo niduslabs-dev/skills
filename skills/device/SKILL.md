@@ -12,6 +12,8 @@ device                                  # who has what
 device use ios --as "what you're doing" # or android; prints a short id
 device k7 open com.apple.Preferences    # bundle id, package name, or a link like myapp://path
 device k7 tap e3 --expect "About"       # wait for a label that appears after the tap
+device k7 tap e3 --frames               # Android: frame times after the tap
+device k7 tap e3 --trace /abs/t.pftrace # Android: a Perfetto trace of the tap
 device k7 type e5 "text"                # replaces the field's text
 device k7 hold e3                       # long press
 device k7 scroll down                   # or up
@@ -46,6 +48,8 @@ device k7 done                          # always, when finished
 - `install` needs a simulator build (`.app`) or an `.apk`. If it refuses a signature mismatch, don't uninstall the app to get past it: that deletes its data. Tell the user.
 - `react` needs a React Native dev build loaded from Metro, and only reads. Filter by component name whenever you know it: the whole tree is long. Secret-looking values print as `[redacted]`.
 - `logs`, `perf` and `react` read the app this session opened, so `open` or `relaunch` it first.
+- To judge one freeze or stutter after a tap on Android, use `tap --frames` (from 0.9.1), not `perf`, which averages it away. Read the longest frame, when it came, and the "not counted" lines: a new screen's slow first frame is listed there. `--trace` (from 0.9.1) saves the detail. Both need the app opened in this session, and check `--expect` 1.8 s after the tap. Emulator times say little about a real phone.
+- Some phones block Android's screen recorder. `record` then uses scrcpy, from 0.8.0. If it says scrcpy is missing, ask the user to install it.
 - A covered ref is refused with what's on top. Scroll or dismiss that first.
 - On Android, a sideways `swipe` on a list that doesn't scroll sideways taps the row under it. When a swipe or scroll says it opened a new screen, go `back`. Prefer `scroll` and `tap`.
 - Run `done` as soon as you stop driving. An idle session is released after 10 minutes.
