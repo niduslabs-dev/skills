@@ -58,7 +58,7 @@ device k7 done                          # always, when finished
 - Before 0.10.1, `scroll` with Android's keyboard up can type into the field: run `hide-keyboard` first. From 0.10.1 `scroll` and `swipe` stay above the keyboard, or say it is in the way.
 - A covered ref is refused with what's on top. Scroll or dismiss that first.
 - On Android, a sideways `swipe` on a list that doesn't scroll sideways taps the row under it. When a swipe or scroll says it opened a new screen, go `back`. Prefer `scroll` and `tap`.
-- Run `done` as soon as you stop driving. An idle session is released after 10 minutes.
+- Run `done` as soon as you stop driving. An idle session is released after 10 minutes. If you drive the device with another touch tool and make no `device` calls, reserve it with `--keep 30m` (up to 1h, from 0.11.0), and still run `done`.
 - If `device` isn't on PATH, ask the user to install it from the repo's README. If a command is missing, `device update` is the user's call, not yours.
 
 Not in `device`: the React profiler or editing React state, building apps, iPhones.
