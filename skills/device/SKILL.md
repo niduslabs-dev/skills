@@ -14,6 +14,8 @@ device k7 open com.apple.Preferences    # bundle id, package name, or a link lik
 device k7 tap e3 --expect "About"       # wait for a label that appears after the tap
 device k7 tap e3 --frames               # Android: frame times after the tap
 device k7 tap e3 --trace /abs/t.pftrace # Android: a Perfetto trace of the tap
+device k7 taps 4 5 0 + 1 2 0            # quick taps in one call, by exact label or ref
+device k7 taps Delete:x5 e9:800ms       # tap 5 times; hold for 800 ms
 device k7 type e5 "text"                # replaces the field's text
 device k7 hold e3                       # long press
 device k7 scroll down                   # or up
@@ -47,6 +49,7 @@ device k7 done                          # always, when finished
 - A ref not mentioned in a diff is still valid. A ref printed with `-`, or missing from a whole screen, is gone. Don't guess a new number; run `see` if you've lost track.
 - After a toggle, read the `on`/`off` in the output before deciding to tap again.
 - Use `--expect` whenever you know what should appear. The label must not already be on screen.
+- For a keypad, a stepper or fast repeated taps, use `taps` (from 0.18.0), not many `tap` calls. Labels are case-sensitive, and one that fits two controls is refused: use its ref. `--gap 30ms` to `300ms` is start to start (default 100 ms), with at most 50 taps and 10 s per call. If a target is wrong, nothing is sent. The screen is read only at the end, so don't put a key that closes the keypad before other taps: on iOS the rest still land, on whatever is there. On Android the run stops when the keys go, and says after which tap. Android's software keyboard keys work by label though `see` doesn't list them; if the output says `sent as key presses, not touches`, the keyboard hid its keys. Read the final screen before sending more.
 - Busy (exit 3) means another agent has the device. From 0.13.0, queue for it with `device use ios --as "name" --wait 30m` (up to 1h) instead of polling or asking around. Run it in the background: it prints the id when it's your turn. If it times out (exit 3), nothing is reserved. Don't go around it with `adb` or `simctl`.
 - `outcome_unknown` means the action may have happened. Run `see` before doing anything else; never repeat it blind. If it says the runner on the simulator stopped, run `done`, reserve again, then check the screen.
 - A permission prompt or other system dialog starts with a `system-dialog` line. Tap one of its buttons. It can appear a second or two late, so use `--expect`, `wait` or `see`. A tap on a dialog that has become another dialog sends nothing and prints the new one. If you granted or denied something only to test, restore it.
