@@ -28,6 +28,7 @@ device k7 home                          # press Home; on iOS, open an app to tap
 device k7 hide-keyboard                 # no Return, no back; says so if none is up
 device k7 install /abs/path/My.app      # or an .apk; replaces the app and keeps its data
 device k7 relaunch                      # stop and start the opened app; or name an app id
+device k7 relaunch myapp://friends      # start it fresh, straight on a link's screen (from 0.24.0)
 device k7 stop                          # close the opened app and keep its data; or name an app id
 device k7 wait "Loaded" --timeout 20
 device k7 wait "Loading" --gone         # or "570" --contains, or "Total" --value "₹570"
@@ -62,6 +63,7 @@ device k7 done                          # always, when finished
 - A permission prompt or other system dialog starts with a `system-dialog` line. Tap one of its buttons. It can appear a second or two late, so use `--expect`, `wait` or `see`. A tap on a dialog that has become another dialog sends nothing and prints the new one. If you granted or denied something only to test, restore it.
 - `install` needs a simulator build (`.app`) or an `.apk`. If it refuses a signature mismatch, don't uninstall the app to get past it: that deletes its data. Tell the user.
 - `react` needs a React Native dev build loaded from Metro, and only reads. Filter by component name whenever you know it: the whole tree is long. Secret-looking values print as `[redacted]`.
+- To load new code or start clean, use `relaunch <link>` (from 0.24.0). `open <link>` is for moving inside a running app, and is faster. Never `relaunch` and then `open`. If the output says the screen is the same as before the link, the app may be about to reload: `wait` for a label of the new screen.
 - `logs`, `perf` and `react` read the app this session opened, so `open` or `relaunch` it first.
 - To judge one freeze or stutter after a tap on Android, use `tap --frames` (from 0.9.1), not `perf`, which averages it away. Read the longest frame, when it came, and the "not counted" lines: a new screen's slow first frame is listed there. `--trace` (from 0.9.1) saves the detail. Both need the app opened in this session, and check `--expect` 1.8 s after the tap. Emulator times say little about a real phone.
 - Some phones block Android's screen recorder. `record` then uses scrcpy, from 0.8.0. If it says scrcpy is missing, ask the user to install it.
